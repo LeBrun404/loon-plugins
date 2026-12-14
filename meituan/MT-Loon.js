@@ -123,13 +123,33 @@
     }
 
     function cleanMine(root) {
-        if (!Array.isArray(root.children)) return false;
-        var kept = root.children.filter(function (child) {
-            return !isObject(child) || child.name !== "mine_cross_recommend";
+        // niu93 的美团精简模块确认了钱包和工具栏的组件名。
+        var raw = typeof $argument === "undefined" ? null : $argument;
+        if (typeof raw === "string") {
+            try { raw = JSON.parse(raw); } catch (_) { raw = null; }
+        }
+        var options = [
+            ["clean_mine_recommend", "mine_cross_recommend"],
+            ["mine_hide_wallet", "mine_walletV3", "mine_wallet"],
+            ["mine_hide_service", "mine_serviceV3", "mine_service"]
+        ];
+        var hidden = options.filter(function (option, index) {
+            var value = Array.isArray(raw) ? raw[index] : raw && raw[option[0]];
+            return !/^(?:false|0)$/i.test(String(value).trim());
+        }).reduce(function (names, option) { return names.concat(option.slice(1)); }, []);
+        if (hidden.length === 0) return false;
+
+        var changed = false;
+        [root, root.data].forEach(function (page) {
+            if (!isObject(page) || !Array.isArray(page.children)) return;
+            var kept = page.children.filter(function (child) {
+                return !isObject(child) || hidden.indexOf(child.name) === -1;
+            });
+            if (kept.length === page.children.length) return;
+            page.children = kept;
+            changed = true;
         });
-        if (kept.length === root.children.length) return false;
-        root.children = kept;
-        return true;
+        return changed;
     }
 
     function cleanDefaultWord(root) {
