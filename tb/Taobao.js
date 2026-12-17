@@ -78,6 +78,7 @@
     "tab_hide_shepin",
     "tab_hide_chaowan",
     "mine_hide_coupon_card",
+    "tab_hide_shuangdan",
   ];
 
   function parseArgs() {
@@ -297,6 +298,7 @@
     const tid = String(tab.tabId || "").toLowerCase();
     const txt = String(tab.text || "").trim();
     if (tid === "subscribe" || tid === "recommend") return false;
+    if (CFG.tab_hide_shuangdan && [txt, tab.title, tab.name].some(label => typeof label === "string" && label.includes("双旦"))) return true;
     if (CFG.tab_hide_shangou && (tid === "eleme" || txt.includes("闪购"))) return true;
     if (CFG.tab_hide_guobu && (tid === "zhengfubutie" || txt === "国补")) return true;
     if (CFG.tab_hide_double12 && (txt.includes("双12") || txt.includes("双11") || txt.includes("大促") || tid === "1000000100100614527")) return true;
