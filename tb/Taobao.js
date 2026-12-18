@@ -852,12 +852,38 @@
     return false;
   }
 
+  function cleanEmbeddedHomeSplash(root) {
+    const containers = root?.data?.containers;
+    const candidates = [root?.data];
+    for (const container of Object.values(containers || {})) {
+      candidates.push(container, container?.base, container?.delta);
+    }
+
+    let changed = false;
+    for (const node of candidates) {
+      const splash = node?.topViewSplashSection;
+      if (!splash || typeof splash !== "object") continue;
+      for (const key of ["sections", "sectionList"]) {
+        if (Array.isArray(splash[key]) && splash[key].length) {
+          splash[key] = [];
+          changed = true;
+        }
+      }
+      if (splash.subSection && typeof splash.subSection === "object" && Object.keys(splash.subSection).length) {
+        splash.subSection = {};
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
   if (isHome || isMine) {
     const handler = isMine ? purifyMineJson :
       lowerUrl.includes("mtop.taobao.wireless.home.awesome.recommend") ? purifyHomeCollections : purifyHomeJson;
     const clean = root => {
+      const splashChanged = isHome && cleanEmbeddedHomeSplash(root);
       const changed = handler(root);
-      return trimGlobalSections(root) || changed;
+      return trimGlobalSections(root) || changed || splashChanged;
     };
     if (rawBody.startsWith("id:") || rawBody.includes("\nevent:")) {
       const response = handleSSEBody(rawBody, clean);

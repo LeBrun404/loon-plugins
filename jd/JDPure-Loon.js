@@ -222,11 +222,21 @@ function jdpure() {
 
   // 开屏广告
   function start(obj) {
-    let ch = false;
-    if (Array.isArray(obj.images) && obj.images.length) { obj.images = []; ch = true; }
-    if (Array.isArray(obj.data) && obj.data.length) { obj.data = []; ch = true; }
-    if ("showTimesDaily" in obj && obj.showTimesDaily !== 0) { obj.showTimesDaily = 0; ch = true; }
-    return ch;
+    let changed = false;
+    for (const payload of [obj, obj.data, obj.result]) {
+      if (!payload || typeof payload !== "object" || Array.isArray(payload)) continue;
+      for (const key of ["images", "data"]) {
+        if (Array.isArray(payload[key]) && payload[key].length) {
+          payload[key] = [];
+          changed = true;
+        }
+      }
+      if (Object.prototype.hasOwnProperty.call(payload, "showTimesDaily") && payload.showTimesDaily !== 0) {
+        payload.showTimesDaily = 0;
+        changed = true;
+      }
+    }
+    return changed;
   }
 
   // 推荐接口：只动首页（9）/ 特价页（93）/ 购物车（6）/ 消息页抽屉（101），商品卡片流（38 等）原样放行
