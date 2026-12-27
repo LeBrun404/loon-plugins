@@ -211,7 +211,21 @@
       }
     }
 
-    if (url.includes("/v4/followfeed")) {
+    if (url.includes("/user/followings/followfeed")) {
+      // 关注页信息流 可能感兴趣的人（白名单保留 friend_post）
+      if (obj?.data?.items?.length > 0) {
+        obj.data.items = obj.data.items.filter((i) => i?.recommend_reason === "friend_post");
+      }
+    }
+
+    if (url.includes("/recommend/user/follow_recommend")) {
+      // 用户详情页 你可能感兴趣的人
+      if (obj?.data?.title === "你可能感兴趣的人" && obj?.data?.rec_users?.length > 0) {
+        obj.data = {};
+      }
+    }
+
+    if (url.includes("/followfeed") && !url.includes("/user/followings")) {
       // 关注列表
       if (obj?.data?.items?.length > 0) {
         // recommend_user 可能感兴趣的人
@@ -225,8 +239,8 @@
       else if (Array.isArray(obj.data?.items)) obj.data.items = filterHomeFeed(obj.data.items);
     }
 
-    // 加载评论区
-    if (url.includes("/api/sns/v5/note/comment/list?")) {
+    // 加载评论区（含主评论与子评论）
+    if (url.includes("/note/comment/")) {
       replaceRedIdWithFmz200(obj.data);
       let livePhotos = [];
       let commentVideos = [];
