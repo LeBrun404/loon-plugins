@@ -79,6 +79,9 @@
     "tab_hide_chaowan",
     "mine_hide_coupon_card",
     "tab_hide_shuangdan",
+    "tab_hide_chongwu",
+    "tab_hide_chaojilijian",
+    "tab_hide_shengqianzhou",
   ];
 
   function parseArgs() {
@@ -298,6 +301,10 @@
     const tid = String(tab.tabId || "").toLowerCase();
     const txt = String(tab.text || "").trim();
     if (tid === "subscribe" || tid === "recommend") return false;
+    const label = txt || String(tab.title || tab.name || "").trim();
+    if (CFG.tab_hide_chongwu && (tid.includes("chongwu") || tid.includes("pet") || label === "宠物")) return true;
+    if (CFG.tab_hide_chaojilijian && (tid === "1000000100073960527" || label.includes("超级立减"))) return true;
+    if (CFG.tab_hide_shengqianzhou && (tid === "1000000100101101527" || label.includes("省钱周"))) return true;
     if (CFG.tab_hide_shuangdan && [txt, tab.title, tab.name].some(label => typeof label === "string" && label.includes("双旦"))) return true;
     if (CFG.tab_hide_shangou && (tid === "eleme" || txt.includes("闪购"))) return true;
     if (CFG.tab_hide_guobu && (tid === "zhengfubutie" || txt === "国补")) return true;
@@ -792,6 +799,67 @@
       }
     } catch (_) {}
     return false;
+  }
+
+  function purifyPaymentRecommendation(root) {
+    const recommend = root?.data?.recommend;
+    if (!recommend || typeof recommend !== "object" || Array.isArray(recommend)) return false;
+    const shield = typeof recommend.shield === "string" ? "true" : true;
+    let changed = recommend.shield !== shield;
+    recommend.shield = shield;
+    if (recommend.params && typeof recommend.params === "object" && Object.keys(recommend.params).length) {
+      recommend.params = {};
+      changed = true;
+    }
+    return changed;
+  }
+
+  function purifySearchBox(root) {
+    const replacements = { displayText: "", searchText: "", searchTextConfig: "{}" };
+    let changed = false;
+    function clean(node, depth) {
+      if (!node || typeof node !== "object" || depth > 7) return;
+      for (const [key, value] of Object.entries(node)) {
+        if (typeof value === "string" && value && Object.prototype.hasOwnProperty.call(replacements, key)) {
+          if (value === replacements[key]) continue;
+          node[key] = replacements[key];
+          changed = true;
+        } else {
+          clean(value, depth + 1);
+        }
+      }
+    }
+    clean(root?.data?.searchBox, 0);
+    return changed;
+  }
+
+  function purifyMarketingGateway(root) {
+    const data = root?.data;
+    if (!data || typeof data !== "object") return false;
+    let changed = false;
+    for (const key of ["schemeMapCache", "policies"]) {
+      const value = data[key];
+      if (value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).length) {
+        data[key] = {};
+        changed = true;
+      }
+    }
+    if (Array.isArray(data.globalPriority) && data.globalPriority.length) {
+      data.globalPriority = [];
+      changed = true;
+    }
+    return changed;
+  }
+
+  const gatewayHandler = {
+    "trade.receipt.rendersimplepaysuccess": purifyPaymentRecommendation,
+    "taobao.regera.searchbar.get": purifySearchBox,
+    "taobao.upp.service.gateway": purifyMarketingGateway,
+    "taobao.mp.ucp.forward.gateway": purifyMarketingGateway,
+  }[lowerUrl.match(/\/gw\/mtop\.([^/?]+)(?:[/?]|$)/)?.[1]];
+  if (gatewayHandler) {
+    if (processSingleJson(gatewayHandler)) return;
+    return $done({});
   }
 
   // 开屏视频广告的字段参考奶思模块所用脚本 https://github.com/fmz200/wool_scripts/blob/main/Scripts/myBlockAds.js
