@@ -3,8 +3,8 @@
 #!category=去广告
 #!author=Hey-sayiwanna,LeBrun404
 #!homepage=https://github.com/LeBrun404/loon-plugins/tree/main/jd
-#!icon=https://raw.githubusercontent.com/LeBrun404/loon-plugins/main/jd/icon.jpg
-#!date=2026-12-28 10:19:27
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c8/bd/b9/c8bdb98a-7a65-0296-8359-5bc479668328/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg
+#!date=2026-12-30 10:33:30
 
 [Argument]
 top_keep_tejia = switch,true,tag=首页顶栏保留特价
