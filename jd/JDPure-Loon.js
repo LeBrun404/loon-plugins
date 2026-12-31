@@ -1,6 +1,6 @@
 // JDPure-Loon.js — 配套 JDPure-Loon.plugin
 // 基于 Hey-sayiwanna 的 JDPure.v18.js。
-// https://github.com/Hey-sayiwanna/Surge-Modules/blob/main/JDPure.v18.js
+// 来源：Hey-sayiwanna/Surge-Modules，JDPure.v18.js
 // v17：新增开关「我的页保留钱包」（默认关）：打开后京东「我的」的钱包栏（白条 / 金条 / 银行卡 / 钱包）和京东外卖「我的」的钱包楼层原样保留
 // v16：京东外卖 App 首页顶部「钓个外卖」横条和「超级补贴」恢复原样（v15 的空楼层占位会多出一条白条），京东 App 秒送页照旧去掉
 // v15：修京东外卖 App 首页第一家店被筛选栏盖住（外卖首页顶部楼层删空后 App 排版算错，现在留一个内容为空的楼层占位）
@@ -684,7 +684,7 @@ function jdpure() {
 }
 
 // 慢慢买价格查询和京东页内图表。接口流程参考用户提供的京东购物助手及其原作者。
-// https://github.com/githubdulong/Script
+// 慢慢买接口参考：githubdulong/Script。
 
 async function jdpurePrice(isCapture, productId) {
   const storageKey = "JDPure_manmanbuy_auth";

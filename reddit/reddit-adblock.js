@@ -1,6 +1,6 @@
 // 上游模块署名 codex，维护仓库 s20210117/module-mihomo。
-// 上游脚本 https://github.com/s20210117/module-mihomo/blob/fc7b17efb72f1fdced2c6519e015b08d258c7fed/reddit/reddit-adblock.js
-// 广告字段参考 srcreigh https://gist.github.com/srcreigh/2bc8687aace702698d4b8b0b51637bc5
+// 上游脚本：s20210117/module-mihomo，reddit/reddit-adblock.js（fc7b17e）。
+// 广告字段参考 srcreigh。
 
 (function () {
     "use strict";

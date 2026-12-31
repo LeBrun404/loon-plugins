@@ -862,7 +862,7 @@
     return $done({});
   }
 
-  // 开屏视频广告的字段参考奶思模块所用脚本 https://github.com/fmz200/wool_scripts/blob/main/Scripts/myBlockAds.js
+  // 开屏视频广告的字段参考奶思模块所用脚本 fmz200/wool_scripts 中的 Scripts/myBlockAds.js
   if (/^https:\/\/guide-acs\.m\.taobao\.com(?:\.gds\.alibabadns\.com)?\/gw\/mtop\.taobao\.cloudvideo\.video\.query(?:[\/?]|$)/.test(url)) {
     if (processSingleJson(root => {
       if (Array.isArray(root?.ret) && !root.ret.some(code => typeof code === "string" && code.startsWith("SUCCESS"))) return false;

@@ -3,10 +3,10 @@
 #!category=去广告
 #!author=s20210117,LeBrun404
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/22/3e/c1/223ec158-2483-0a50-503b-f51f0f49bc9a/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.png
-#!date=2026-12-31 10:26:49
+#!date=2026-12-31 10:33:49
 
 [Script]
-http-response ^https://gql(?:-fed)?\.reddit\.com(?::443)?/(?:\?|$) script-path=https://raw.githubusercontent.com/LeBrun404/loon-plugins/main/reddit/reddit-adblock.js,requires-body=true,timeout=5,argument="debug=true",tag=Reddit 去广告
+http-response ^https://gql(?:-fed)?\.reddit\.com(?::443)?/(?:\?|$) script-path=https://raw.githubusercontent.com/LeBrun404/loon-plugins/main/reddit/reddit-adblock.js?v=20261231103349,requires-body=true,timeout=5,argument="debug=true",tag=Reddit 去广告
 
 [MITM]
 hostname = gql.reddit.com, gql-fed.reddit.com
