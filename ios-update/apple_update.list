@@ -1,0 +1,12 @@
+#!name=Apple系统更新分流
+#!desc=屏蔽iOS系统OTA更新（已移除会导致App Store切换账号转圈的 xp.apple.com 与 ns.itunes.apple.com），规则选择 REJECT
+#!author=奶思,LeBrun404
+#!homepage=https://github.com/LeBrun404/loon-plugins/tree/main/ios-update
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/author/NaiSi_01.png
+#!raw-url=https://raw.githubusercontent.com/LeBrun404/loon-plugins/main/ios-update/apple_update.list
+#!update=2026-12-23 12:52:30
+#############################################
+
+DOMAIN,appldnld.apple.com
+DOMAIN,mesu.apple.com
+DOMAIN,gdmf.apple.com
