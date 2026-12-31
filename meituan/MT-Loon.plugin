@@ -6,10 +6,6 @@
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a6/68/b8/a668b818-d8c7-937a-64d2-dde4399b7a2a/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/100x100bb.jpg
 #!date=2026-12-31 09:33:17
 
-# 美团原配套脚本 https://github.com/ZenmoFeiShi/Qx/blob/main/MT.js
-# niu93 的美团「我的」页精简 https://github.com/niu93/surge-modules/tree/578b8f38a2c801e795c51aafbdebb88dc96e999f/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%BE%8E%E5%9B%A2
-# n4bix 的 Loon 参考版 https://github.com/n4bix/Loon/blob/main/Plugins/MT-Clean.plugin
-
 [Argument]
 clean_tabs = switch,true,tag=隐藏视频和小团底栏,desc=保留首页和我的等其他底栏
 clean_cart_feed = switch,true,tag=清理购物车推荐流
