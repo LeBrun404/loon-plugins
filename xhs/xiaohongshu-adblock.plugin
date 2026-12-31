@@ -1,10 +1,10 @@
 #!name=小红书
-#!desc=拦截 QUIC 与广告追踪域名、HTTPDNS、更新弹窗、惊喜弹窗、开屏广告、信息流推广、关注页/主页「你可能感兴趣的人」，并去除笔记/视频/Live图/评论区（含子评论）水印，同时兼容小红书国际版 rnote.com。
+#!desc=兼容小红书和国际版 RedNote。拦截开屏广告、更新与惊喜弹窗、信息流推广，清理搜索热词和关注页、个人主页的推荐用户。支持清理笔记图片、视频、实况照片及主评论和子评论媒体的水印。
 #!category=去广告
 #!author=zirawell,LeBrun404
 #!homepage=https://github.com/LeBrun404/loon-plugins/tree/main/xhs
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/40/ec/d2/40ecd24a-b558-aef4-ff4a-c87c9b202511/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.png
-#!date=2026-12-27 22:27:00
+#!date=2026-12-31 09:33:17
 
 [Rule]
 AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,xiaohongshu.com)),REJECT

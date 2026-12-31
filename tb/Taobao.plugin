@@ -1,10 +1,10 @@
 #!name=淘宝
-#!desc=全量去广告，精简开屏、首页、搜索、消息、商详、购物车、确认下单、订单及我的淘宝，支持隐藏领券中心与指定首页频道。
+#!desc=全量去广告，覆盖开屏图片与视频、首页促销与推荐流、搜索热词、消息页推广、商详浮条、购物车推荐、下单页顺手买、支付成功页推荐及订单页瀑布流。可单独隐藏首页图标栏、指定频道和「我的淘宝」领券中心，并精简闪购、买药及菜鸟驿站页面。
 #!category=去广告
 #!author=杏九,LeBrun404
 #!homepage=https://github.com/LeBrun404/loon-plugins/tree/main/tb
-#!icon=https://raw.githubusercontent.com/LeBrun404/loon-plugins/main/tb/icon.png
-#!date=2026-12-28 10:19:27
+#!icon=https://img.alicdn.com/tps/i3/T1OjaVFl4dXXa.JOZB-114-114.png
+#!date=2026-12-31 09:33:17
 
 [Argument]
 hide_home_icon_bar = switch,true,tag=首页隐藏金刚区图标栏,desc=开启后移除首页「新人特惠 / 淘宝秒杀 / 领淘金币 / 阿里拍卖」图标栏

@@ -1,10 +1,10 @@
 #!name=知乎
-#!desc=整合杏九版（60项细分开关、App内「首页/我的页-侧边栏-Zhihu」控制面板、/lab/api/config 二进制处理）与原版全量规则、外链直达、同题回答流重写及更严格的推广/会员/空容器过滤。
+#!desc=过滤开屏、信息流和搜索推广，减少盐选和付费内容推荐。可隐藏猜你想搜、热搜、回答和文章底部的相关圈子、专栏推荐、悬浮搜索词及热评，精简「我的」会员卡和侧边栏入口。默认保留同题回答，支持外链直达，可在 App 侧边栏的 Zhihu 面板调整开关。
 #!category=去广告
 #!author=杏九,LeBrun404
 #!homepage=https://github.com/LeBrun404/loon-plugins/tree/main/zhihu
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e5/51/b5/e551b5e4-98be-badb-0e25-838d2868ebb2/AppIcon-0-0-1x_U007emarketing-0-7-0-sRGB-85-220.png/256x256bb.png
-#!date=2026-12-23 10:22:47
+#!date=2026-12-31 09:33:17
 
 [Argument]
 homeClub = switch, true, tag = 首页-活动Tab(CLUB), desc = 隐藏首页顶部 CLUB 等活动标签

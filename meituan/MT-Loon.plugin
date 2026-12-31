@@ -1,10 +1,10 @@
 #!name=美团
-#!desc=隐藏底栏视频/小团，清理指定推荐流、我的页推荐、搜索推广词、AI技能、购物车横幅和开屏图
+#!desc=可分别隐藏底栏「视频」「小团」、清理购物车横幅及推荐流、「我的」页推荐流及跨业务推荐，并隐藏钱包和工具栏。可清理搜索默认词、推广热词、AI 技能配置和开屏图。
 #!category=去广告
 #!author=ZenMoFiShi,LeBrun404
 #!homepage=https://github.com/ZenmoFeiShi/Qx/blob/main/MT.snippet
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a6/68/b8/a668b818-d8c7-937a-64d2-dde4399b7a2a/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/100x100bb.jpg
-#!date=2026-12-14 09:31:29
+#!date=2026-12-31 09:33:17
 
 # 美团原配套脚本 https://github.com/ZenmoFeiShi/Qx/blob/main/MT.js
 # niu93 的美团「我的」页精简 https://github.com/niu93/surge-modules/tree/578b8f38a2c801e795c51aafbdebb88dc96e999f/surge/%E5%8E%BB%E5%B9%BF%E5%91%8A/%E7%BE%8E%E5%9B%A2
