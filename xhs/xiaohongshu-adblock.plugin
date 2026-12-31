@@ -2,9 +2,8 @@
 #!desc=兼容小红书和国际版 RedNote。拦截开屏广告、更新与惊喜弹窗、信息流推广，清理搜索热词和关注页、个人主页的推荐用户。支持清理笔记图片、视频、实况照片及主评论和子评论媒体的水印。
 #!category=去广告
 #!author=zirawell,LeBrun404
-#!homepage=https://github.com/LeBrun404/loon-plugins/tree/main/xhs
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/40/ec/d2/40ecd24a-b558-aef4-ff4a-c87c9b202511/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.png
-#!date=2026-12-31 09:33:17
+#!date=2026-12-31 10:26:49
 
 [Rule]
 AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,xiaohongshu.com)),REJECT

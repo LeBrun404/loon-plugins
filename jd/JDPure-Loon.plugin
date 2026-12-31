@@ -2,9 +2,8 @@
 #!desc=精简京东首页活动、搜索推广、「我的」页、购物车、订单及秒送和京东外卖的推广内容，隐藏商品页直播讲解。可调整首页特价和新品，整体隐藏钱包、京东服务和互动游戏。授权慢慢买后，可在京东价格趋势页查看单屏历史价格图。
 #!category=去广告
 #!author=Hey-sayiwanna,LeBrun404
-#!homepage=https://github.com/LeBrun404/loon-plugins/tree/main/jd
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c8/bd/b9/c8bdb98a-7a65-0296-8359-5bc479668328/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg
-#!date=2026-12-31 09:33:17
+#!date=2026-12-31 10:26:49
 
 [Argument]
 top_keep_tejia = switch,true,tag=首页顶栏保留特价

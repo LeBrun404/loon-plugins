@@ -2,9 +2,8 @@
 #!desc=可分别隐藏底栏「视频」「小团」、清理购物车横幅及推荐流、「我的」页推荐流及跨业务推荐，并隐藏钱包和工具栏。可清理搜索默认词、推广热词、AI 技能配置和开屏图。
 #!category=去广告
 #!author=ZenMoFiShi,LeBrun404
-#!homepage=https://github.com/ZenmoFeiShi/Qx/blob/main/MT.snippet
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a6/68/b8/a668b818-d8c7-937a-64d2-dde4399b7a2a/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/100x100bb.jpg
-#!date=2026-12-31 09:33:17
+#!date=2026-12-31 10:26:49
 
 [Argument]
 clean_tabs = switch,true,tag=隐藏视频和小团底栏,desc=保留首页和我的等其他底栏
